@@ -4,7 +4,7 @@
 - Sections/nav: Work (`#work`, "Selected work": Trossen flagship + 2-col grid) · Experience · Research · About (incl. skills) · Résumé (external) · Contact; nav list in `src/utils/useScroll.ts`.
 - CRA 5 + React 17 + Chakra UI 1.8 + TypeScript. Single page; sections in `src/App.tsx`.
 - All copy lives in JSON under `src/content/` (no runtime fetch). Edit content there, not in components.
-- Commands: `yarn start` (dev), `CI=true yarn build`, `CI=true yarn test --watchAll=false`, `npx tsc --noEmit`, `npx eslint --ext .ts,.tsx src`.
+- Yarn 1 only (Vercel installs from `yarn.lock`; don't add package-lock.json). Commands: `yarn start` (dev), `CI=true yarn build`, `CI=true yarn test --watchAll=false`, `npx tsc --noEmit`, `npx eslint --ext .ts,.tsx src`.
 - `src/content/content.test.ts` guards public claims (project order, no GPA/phone, no stale "Present", testimonials unpublished).
 - Type: Playfair Display (headings, weight 500) + Inter (body/UI), loaded via preconnected `<link>` tags in `public/index.html` (not CSS @import); small uppercase tracked labels, no bold-red meta lines.
 - Theme: muted crimson `primary` (600 = #B82424) + warm `gray` in `src/theme/colors/Colors.ts` (owner preferred it over a teal/navy redesign); no scroll-reveal animation (AOS removed: content must show without waiting; hero uses a CSS `.fade-in`, off under reduced motion); light bg is off-white `#FBFAF8`; semantic tokens (`fgMuted`, `borderSubtle`, `accent`, `bgPage`, `bgSubtle`) in `src/theme/index.ts`.
