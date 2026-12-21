@@ -1,0 +1,7 @@
+// Google Fonts load from <link> tags in public/index.html (preconnect, no @import chain).
+
+@font-face {
+    font-family: "Signature";
+    src: local("Signature"), url(./logo-type/Monsieur-Pomme.ttf) format("truetype");
+    font-display: fallback;
+}

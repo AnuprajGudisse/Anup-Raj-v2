@@ -1,0 +1,343 @@
+[
+    {
+        "id": "trossen-cloud",
+        "title": "Trossen Cloud",
+        "subtitle": "Production MLOps platform for robotics",
+        "kind": "Professional work · Trossen Robotics",
+        "status": "Production platform",
+        "year": "Dec 2025 – Sep 2026",
+        "summary": "A managed platform where robotics teams upload robot recordings, convert them into training-ready datasets, and train and evaluate models. I worked across the stack as a full-stack engineer on the team that built it.",
+        "caseStudy": {
+            "problem": "Robotics teams need reliable infrastructure to collect, process, and train on real-world robot data. Raw recordings are large and varied, and conversion failures can go unnoticed.",
+            "role": "Full-stack engineer across backend services, data pipelines, cloud infrastructure, and frontend, from Figma designs through production debugging.",
+            "outcomes": [
+                {
+                    "value": "57%",
+                    "label": "less JPEG staging time in the dataset-conversion pipeline (136s → 59s)",
+                    "short": "less JPEG staging time in dataset conversion (136s → 59s)"
+                },
+                {
+                    "value": "51",
+                    "label": "reusable React and TypeScript components, covered by Jest and React Testing Library",
+                    "short": "reusable React and TypeScript components"
+                },
+                {
+                    "value": "222",
+                    "label": "automated test files maintained across the platform",
+                    "short": "automated test files maintained"
+                }
+            ],
+            "reliability": "Investigated a production issue where a 457-row robotics recording was reduced to a single row despite returning a successful processing status. Implemented integrity validation to detect incomplete conversions.",
+            "groups": [
+                {
+                    "title": "Backend & APIs",
+                    "items": [
+                        "FastAPI REST services and PostgreSQL models for datasets, models, checkpoints, and training jobs",
+                        "Alembic migrations required for every API schema change; API token management",
+                        "Dataset editing with episode-level operations and paginated APIs"
+                    ]
+                },
+                {
+                    "title": "Data pipelines & workers",
+                    "items": [
+                        "End-to-end conversion of raw MCAP robot recordings into LeRobot v3 datasets",
+                        "Dockerized workers on AWS ECS Fargate with S3 caching and recovery watchdogs",
+                        "In-browser episode playback: a Lambda service decodes recording streams into H.264 video"
+                    ]
+                },
+                {
+                    "title": "Training & infrastructure",
+                    "items": [
+                        "AWS SageMaker training orchestration: launches, lifecycle tracking, monitoring, and recovery",
+                        "AWS infrastructure in Terraform, CI/CD with GitHub Actions",
+                        "CloudWatch alarms and idempotent workflows for observability and failure recovery"
+                    ]
+                },
+                {
+                    "title": "Frontend & tooling",
+                    "items": [
+                        "Product designed in Figma and built in React and TypeScript",
+                        "Shared component library on Radix and Tailwind CSS",
+                        "Episode-editing commands for the open-source Trossen Cloud CLI"
+                    ]
+                }
+            ],
+            "flow": [
+                "Robot recordings",
+                "Upload & storage",
+                "Conversion workers",
+                "Training-ready datasets",
+                "Training jobs",
+                "Models & evaluation"
+            ],
+            "flowNote": "Conceptual overview of the data flow, simplified for public sharing."
+        },
+        "tags": [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "AWS",
+            "Terraform",
+            "React",
+            "TypeScript"
+        ],
+        "links": [
+            {
+                "label": "View merged GitHub contribution",
+                "href": "https://github.com/TrossenRobotics/trossen_cloud_cli/pull/15",
+                "github": true
+            },
+            {
+                "label": "Visit Trossen Cloud",
+                "href": "https://cloud.trossen.com/login"
+            }
+        ]
+    },
+    {
+        "id": "majili",
+        "title": "Majili",
+        "subtitle": "Native iOS city exploration and journaling app",
+        "kind": "Independent product",
+        "status": "In active development · not yet on the App Store",
+        "year": "2026 – Present",
+        "summary": "An iPhone app that turns everyday walks, runs, and rides into a personal map of the neighborhoods you've explored. Majili is Telugu for a stage of a journey.",
+        "problem": "Fitness apps record distance and pace, but not which parts of a city you've actually seen, or the places you found along the way.",
+        "contribution": "I design and build it end to end.",
+        "note": "Screens show demo data. Auto Explore (detecting unplanned walks) is in development and not yet released.",
+        "tags": [
+            "Swift",
+            "SwiftUI",
+            "Core Location",
+            "HealthKit",
+            "GRDB (SQLite)"
+        ],
+        "image": "/assets/featured-projects/majili.webp",
+        "jpg": "/assets/featured-projects/majili.jpg",
+        "alt": "Three real Majili screens with demo data. Explore: a map of Chicago with the ground covered on walks shaded in green and the share of the city explored. Places: a journal of logged cafés, parks, and bookshops with visit counts and favorites. History: walks, a run, and a ride, each with the new ground it added, mixed with places visited.",
+        "credit": "Real app screens with demo data: Explore from the iOS Simulator, Places and History from majili-app.vercel.app",
+        "links": [
+            {
+                "label": "Explore Majili",
+                "href": "https://majili-app.vercel.app"
+            }
+        ],
+        "statusShort": "In development",
+        "sections": [
+            {
+                "title": "Coverage map",
+                "body": "Ground covered is shown as hexagonal coverage on a map, with progress tracked per neighborhood."
+            },
+            {
+                "title": "Journey recording",
+                "body": "Journeys record in the background and separate transit from ground covered on foot."
+            },
+            {
+                "title": "Place journal",
+                "body": "A journal of places with ratings, notes, and favorites."
+            },
+            {
+                "title": "Imports and storage",
+                "body": "Past activity imports from Apple Health, GPX, and FIT files. Everything stays on the device; no account required."
+            }
+        ]
+    },
+    {
+        "id": "joblens",
+        "title": "JobLens",
+        "subtitle": "AI-powered job research and contact discovery",
+        "kind": "Independent project",
+        "status": "Live demo in demo mode · live research runs with an API key",
+        "year": "Dec 2026",
+        "summary": "An AI-powered research tool that turns a public job posting into a structured, source-linked brief on the role, the company, and the people worth contacting.",
+        "problem": "Researching a role means repeating the same steps across job boards, company sites, and professional networks, then checking each source by hand.",
+        "contribution": "Built and deployed it on my own in Next.js and TypeScript.",
+        "note": "The public demo runs in demo mode: a simulated sample report and three archived reports from real postings, with no live API calls. Live research is implemented and runs when the app is configured with a Context.dev API key.",
+        "tags": [
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "REST APIs",
+            "Vitest"
+        ],
+        "image": "/assets/featured-projects/joblens.webp",
+        "jpg": "/assets/featured-projects/joblens.jpg",
+        "alt": "JobLens home page: a job posting URL field, a sample report preview, and a list of previously researched postings",
+        "credit": "Screenshot: usejoblens.vercel.app",
+        "links": [
+            {
+                "label": "Try the live demo",
+                "href": "https://usejoblens.vercel.app/"
+            },
+            {
+                "label": "GitHub",
+                "href": "https://github.com/AnuprajGudisse/joblens",
+                "github": true
+            }
+        ],
+        "statusShort": "Live demo · demo mode",
+        "sections": [
+            {
+                "title": "Research pipeline",
+                "body": "Two server-side API routes integrate three Context.dev APIs: AI web research for the job and company, targeted scraping, and people search for on-demand contact discovery with relevance ranking.",
+                "figure": {
+                    "image": "/assets/featured-projects/joblens-report.webp",
+                    "jpg": "/assets/featured-projects/joblens-report.jpg",
+                    "alt": "A JobLens report for a Technical Dev Rel posting at Context.dev: compensation, location, work model, and employment type, followed by required skills, preferred skills, and responsibilities with numbered source markers, and a company panel with website, stage, and funding.",
+                    "caption": "An archived report from a real posting in the public demo, with numbered source markers. Screenshot: usejoblens.vercel.app"
+                }
+            },
+            {
+                "title": "Validation",
+                "body": "Every response is validated against the original posting; when key details are missing, a single targeted extraction request acts as the fallback."
+            },
+            {
+                "title": "Testing",
+                "body": "Covered by 76 automated tests and five offline evaluation scenarios (24 of 24 expected facts matched, no live provider calls)."
+            }
+        ]
+    },
+    {
+        "id": "moment",
+        "title": "Moment",
+        "subtitle": "Photography-first social platform",
+        "kind": "Independent product",
+        "status": "In development · waitlist open",
+        "year": "Sep 2025 – Present",
+        "summary": "A social platform for photographers, built around photography as a craft and a conversation.",
+        "problem": "General social apps optimize for speed and virality and strip away the context behind an image, while portfolio sites are static and isolating.",
+        "contribution": "I built it full stack.",
+        "note": "Events and Projects are on the roadmap, not yet released.",
+        "tags": [
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Supabase",
+            "PostgreSQL",
+            "FastAPI"
+        ],
+        "image": "/assets/featured-projects/moment.webp",
+        "jpg": "/assets/featured-projects/moment.jpg",
+        "alt": "Moment's home feed in dark mode: a black-and-white street photograph from Chicago, a sidebar with Home, Discover, Communities, Events, Gags (its gig board), and Messages, and panels for quick actions, trending tags, and who to follow.",
+        "credit": "Screenshot: moment-story.vercel.app",
+        "links": [
+            {
+                "label": "Explore Moment",
+                "href": "https://moment-story.vercel.app"
+            }
+        ],
+        "statusShort": "In development",
+        "sections": [
+            {
+                "title": "Frontend",
+                "body": "A React and Vite frontend with a photo-first feed, masonry discovery, communities, a gig board, and messages."
+            },
+            {
+                "title": "Uploads",
+                "body": "Uploads get automatic EXIF extraction and an on-image camera-settings overlay."
+            },
+            {
+                "title": "Backend",
+                "body": "Supabase (PostgreSQL, authentication, and storage) holds the core data, with FastAPI services for events and image processing and a Node.js serverless function for the waitlist."
+            },
+            {
+                "title": "Research",
+                "body": "Early direction came from surveys with photographers."
+            }
+        ]
+    },
+    {
+        "id": "next-move",
+        "title": "Next Move",
+        "subtitle": "Talent network product concept",
+        "kind": "Independent concept",
+        "status": "Interactive prototype",
+        "year": "Dec 2026",
+        "summary": "A product concept for a talent network that helps job seekers decide their next useful action, rather than surfacing more listings.",
+        "problem": "Job searches sprawl across job boards, spreadsheets, and inboxes, so candidates lose track of where they stand and what to do next.",
+        "contribution": "I designed and built a clickable prototype and paired it with a staged validation plan.",
+        "note": "Prototype only. Built for the Speedrun Talent Network application exercise and not affiliated with Speedrun. Uses fictional sample data; it sends no messages, submits no applications, and runs no live AI.",
+        "tags": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Product design",
+            "Prototyping"
+        ],
+        "image": "/assets/featured-projects/nextmove.webp",
+        "jpg": "/assets/featured-projects/nextmove.jpg",
+        "alt": "Next Move prototype: a job search dashboard with saved, applied, interview, and closed counts, an application pipeline, and a 'Today's focus' list with a suggested next action.",
+        "credit": "Screenshot: next-move-anup.vercel.app",
+        "links": [
+            {
+                "label": "Try the interactive prototype",
+                "href": "https://next-move-anup.vercel.app"
+            }
+        ],
+        "statusShort": "Interactive prototype",
+        "sections": [
+            {
+                "title": "The prototype",
+                "body": "A candidate-owned pipeline (saved, applied, interview, closed), evidence-based role fit, suggested next actions, founder-introduction previews, and follow-up and interview prep."
+            },
+            {
+                "title": "Validation plan",
+                "body": "The plan measures interview conversion, confirmed starts, candidate trust, and introduction quality."
+            }
+        ]
+    },
+    {
+        "id": "photographs",
+        "title": "Photographs",
+        "subtitle": "Interactive 3D photography gallery",
+        "kind": "Creative engineering",
+        "year": "2026",
+        "statusShort": "Live",
+        "summary": "An immersive 3D photography gallery that reimagines browsing personal photographs as exploring a physical room filled with photo albums, framed memories, and familiar objects. The room’s light follows the visitor’s local time, from cool morning sun to moonlight and a reading lamp at night, and each album flies off the shelf and opens into pages you turn by dragging a corner.",
+        "problem": "Most photo galleries present a trip as a grid of thumbnails. I wanted browsing my own photographs to feel like taking an album off a shelf in a familiar room and turning its pages.",
+        "contribution": "Designed and built it end to end.",
+        "status": "Live",
+        "note": "The photographs are my own. Location data is removed from every published photo; album map pins are placed by hand.",
+        "tags": [
+            "React",
+            "TypeScript",
+            "Three.js",
+            "React Three Fiber",
+            "Cloudflare R2"
+        ],
+        "image": "/assets/featured-projects/photographs.webp",
+        "jpg": "/assets/featured-projects/photographs.jpg",
+        "alt": "The Photographs gallery rendered in 3D in its evening light: a wooden desk with a row of photo albums labelled Golden Hour, Chicago Skyline, and Yellowstone, framed city photographs, loose prints, a film camera, a globe, an alarm clock, and a desk lamp, under a framed world map.",
+        "credit": "Screenshot: my-fo.vercel.app",
+        "links": [
+            {
+                "label": "Explore the experience",
+                "href": "https://my-fo.vercel.app/",
+                "github": false
+            }
+        ],
+        "sections": [
+            {
+                "title": "The room",
+                "body": "A React Three Fiber scene: clothbound albums rendered as 3D books on a shelf, framed prints, a world map with album pins, and the objects on the desk. Its lighting follows the visitor’s local time across four phases."
+            },
+            {
+                "title": "Albums and prints",
+                "body": "Opening an album flies it to the camera and swings the cover open; pages turn by dragging a corner. A photo can be held up as a print and turned over to read its date and camera settings, and an album downloads as a PDF photobook.",
+                "figure": {
+                    "image": "/assets/featured-projects/photographs-album.webp",
+                    "jpg": "/assets/featured-projects/photographs-album.jpg",
+                    "alt": "An open album on the desk showing a two-page spread of Yellowstone and Grand Teton landscapes: snow-capped peaks reflected in a still river, with a camera, books, and a potted plant around the album.",
+                    "caption": "The Yellowstone album open to a two-page spread. Screenshot: my-fo.vercel.app"
+                }
+            },
+            {
+                "title": "Sound and motion",
+                "body": "Optional room sounds use recorded page turns and Web Audio. Animations respect reduced-motion settings."
+            },
+            {
+                "title": "Publishing",
+                "body": "A Python publish script makes thumbnails, reads EXIF, strips GPS by default, and syncs photos to Cloudflare R2, so new albums appear without a redeploy."
+            }
+        ]
+    }
+]

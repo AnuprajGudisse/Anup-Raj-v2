@@ -1,0 +1,11 @@
+{
+    "label": "Software Engineer · Chicago",
+    "headline": "Hello, I’m Anup\u00a0Raj\u00a0Gudisse.",
+    "intro": [
+        "I build software across backend systems, cloud infrastructure, and product development.",
+        "Previously at Trossen Robotics, building a production MLOps platform for robotics."
+    ],
+    "picture": "/assets/landing/face-opt.webp",
+    "jpg": "/assets/landing/face-opt.jpg",
+    "alt": "Portrait of Anup Raj Gudisse"
+}

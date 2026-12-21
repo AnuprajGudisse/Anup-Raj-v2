@@ -1,0 +1,30 @@
+::-webkit-scrollbar {
+    width: 5px;
+    height: 3px;
+}
+::-webkit-scrollbar-thumb {
+    background: gray;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 0px;
+    box-shadow: inset 0px 0px 0px 0px #f0f0f0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.5rem 1rem;
+    background: #0b1526;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}

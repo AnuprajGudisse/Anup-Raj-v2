@@ -1,0 +1,36 @@
+{
+    "name": "Anup Raj Gudisse",
+    "title": "Full-Stack & Backend Software Engineer",
+    "location": "Chicago, Illinois",
+    "availability": "Open to software engineering roles",
+    "logoType": {
+        "mobile": "AG",
+        "desktop": "Anup Raj Gudisse"
+    },
+    "mainPicture": "/assets/AG-opt.webp",
+    "mainPictureJPG": "/assets/AG-opt.jpg",
+    "mainPictureAlt": "Anup Raj Gudisse standing outside the Chicago Theatre at night",
+    "pronunciation": "/uh - n oo p/",
+    "cssVarPrefix": "AG",
+    "email": "anuprajgudisse@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/anuprajgudisse/",
+    "github": "https://github.com/AnuprajGudisse",
+    "resume": "/Anup_Raj_Gudisse_Resume.pdf",
+    "socials": [
+        {
+            "type": "github",
+            "label": "GitHub",
+            "link": "https://github.com/AnuprajGudisse"
+        },
+        {
+            "type": "linkedin",
+            "label": "LinkedIn",
+            "link": "https://www.linkedin.com/in/anuprajgudisse/"
+        },
+        {
+            "type": "mail",
+            "label": "Email",
+            "link": "mailto:anuprajgudisse@gmail.com"
+        }
+    ]
+}

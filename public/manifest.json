@@ -1,0 +1,15 @@
+{
+    "short_name": "Anup Raj",
+    "name": "Anup Raj Gudisse — Software Engineer",
+    "icons": [
+        {
+            "src": "logo.png",
+            "type": "image/png",
+            "sizes": "340x340"
+        }
+    ],
+    "start_url": ".",
+    "display": "standalone",
+    "theme_color": "#131212",
+    "background_color": "#ffffff"
+}

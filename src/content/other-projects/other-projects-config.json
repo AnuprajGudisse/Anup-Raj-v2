@@ -1,0 +1,53 @@
+[
+    {
+        "id": "energy-efficient-llm",
+        "title": "LLM Energy Optimization with ISP and QLoRA",
+        "year": "Jan 2025 – May 2025",
+        "github": "https://github.com/AnuprajGudisse/Energy-Efficient-Deep-Learning-using-ISP-and-QLoRA",
+        "tags": [
+            "PyTorch",
+            "Hugging Face",
+            "QLoRA",
+            "NF4 quantization"
+        ],
+        "description": "Combined Instant Soup Pruning and QLoRA fine-tuning on Gemma-3-1B with Yashwanth Reddy Dasari. In our experiments: 30% fewer parameters, inference memory from 8.7 to 3.2 GB (−63%), 32% lower per-token latency, and energy from 418 to 284 J per 100 tokens (−32%)."
+    },
+    {
+        "id": "trip-planner",
+        "title": "Budget-Friendly Trip Planner",
+        "year": "Aug 2024 – Dec 2024",
+        "readMore": "https://hci-report.vercel.app/",
+        "tags": [
+            "React Native",
+            "TypeScript",
+            "Firebase",
+            "OpenAI API"
+        ],
+        "description": "A mobile-first trip planner for affordable travel, with AI-assisted suggestions, maps and transit integrations, and activity discovery. Designed in Figma and refined through user testing."
+    },
+    {
+        "id": "vacant-buildings",
+        "title": "Vacant Buildings and Crime Trends in Chicago",
+        "year": "Aug 2024 – Dec 2024",
+        "github": "https://github.com/AnuprajGudisse/524-project",
+        "tags": [
+            "Python",
+            "SQL",
+            "Pandas",
+            "Geospatial analysis"
+        ],
+        "description": "Analyzed 8M+ Chicago crime records with SQL and Pandas to study spatial and temporal patterns near vacant buildings. Observational: it shows associations, not causes."
+    },
+    {
+        "id": "visisolve",
+        "title": "VisiSolve",
+        "year": "Aug 2023 – Dec 2023",
+        "github": "https://github.com/AnuprajGudisse/visi-solve-main",
+        "tags": [
+            "Python",
+            "OpenCV",
+            "CNNs"
+        ],
+        "description": "Recognizes handwritten math equations using image preprocessing, contour-based symbol segmentation, and a comparison of MLP and CNN classifiers."
+    }
+]

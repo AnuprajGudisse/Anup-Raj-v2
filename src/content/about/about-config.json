@@ -1,0 +1,194 @@
+{
+    "bio": [
+        "I'm Anup, a software engineer based in Chicago. I enjoy building products end to end, especially when the problems involve complex systems, messy real-world data, or an opportunity to make someone's life easier.",
+        "At Trossen Robotics, I worked across backend engineering, distributed systems, cloud infrastructure, and frontend development to help build a production robotics MLOps platform.",
+        "Outside of work, I enjoy exploring cities, designing products, and building software around problems I encounter in everyday life. That's also what inspired Majili, my city exploration and journaling app.",
+        "I'm currently looking for software engineering opportunities where I can take ownership, work closely with a team, and build meaningful products."
+    ],
+    "experiences": [
+        {
+            "id": "exp-trossen",
+            "company": "Trossen Robotics",
+            "position": "Full Stack Engineer",
+            "duration": "Dec 2025 – Sep 2026",
+            "description": [
+                "Built FastAPI and PostgreSQL services for datasets, models, and training jobs, including AWS SageMaker training orchestration.",
+                "Engineered the pipeline converting raw MCAP robot recordings into LeRobot v3 datasets, running on Dockerized ECS Fargate workers.",
+                "Designed the product in Figma and built a 51-component React and TypeScript library; maintained 222 automated test files."
+            ],
+            "links": [
+                {
+                    "label": "View merged GitHub contribution",
+                    "href": "https://github.com/TrossenRobotics/trossen_cloud_cli/pull/15"
+                }
+            ],
+            "caseStudy": "/work/trossen-cloud"
+        },
+        {
+            "id": "exp-uic",
+            "company": "University of Illinois Chicago",
+            "position": "Web Developer",
+            "duration": "Jun 2025 – Dec 2025",
+            "description": [
+                "Built 5+ interactive dashboards, maps, and multimedia pages for research content; cut average page load time by about 30% by fixing Tableau embedding issues.",
+                "Made research content across 10+ projects accessible, including PDF/UA conversion and WCAG improvements."
+            ]
+        },
+        {
+            "id": "exp-cta",
+            "company": "Chicago Transit Authority",
+            "position": "Software Engineer",
+            "duration": "May 2024 – May 2025",
+            "description": [
+                "Architected a Django and PostgreSQL training management system and migrated ~250,000 records spanning 30 years, with 100% passing integrity validation.",
+                "Built REST API synchronization workflows that cut manual record processing by 90%, and RBAC that expanded registrar access from 1 to 20+ users.",
+                "Automated Python, Pandas, and SQL reporting with Power BI dashboards, reducing manual analysis time by 85%."
+            ]
+        }
+    ],
+    "otherExperiences": [
+        {
+            "id": "other-video",
+            "company": "UIC Creative and Digital Services",
+            "position": "Assistant Video Producer",
+            "duration": "Feb 2024 – May 2025"
+        },
+        {
+            "id": "other-intel",
+            "company": "Intel",
+            "position": "oneAPI Student Ambassador",
+            "duration": ""
+        },
+        {
+            "id": "other-internshala",
+            "company": "Internshala",
+            "position": "Software Engineer Intern",
+            "duration": "Aug 2022 – Dec 2022"
+        }
+    ],
+    "educations": [
+        {
+            "id": "edu-uic",
+            "school": "University of Illinois Chicago",
+            "degree": "Master of Science in Computer Science",
+            "duration": "2023 – 2025",
+            "detail": "Coursework: Data Science, Computer Vision, Artificial Intelligence, Database Systems, Algorithms"
+        },
+        {
+            "id": "edu-griet",
+            "school": "Gokaraju Rangaraju Institute of Engineering and Technology (JNTUH)",
+            "degree": "Bachelor of Technology in Information Technology",
+            "duration": "2020 – 2023",
+            "detail": ""
+        },
+        {
+            "id": "edu-gpt",
+            "school": "Government Polytechnic, Masabtank",
+            "degree": "Diploma in Computer Engineering",
+            "duration": "2017 – 2020",
+            "detail": ""
+        }
+    ],
+    "coreSkills": [
+        "Python",
+        "TypeScript",
+        "React",
+        "FastAPI",
+        "PostgreSQL",
+        "AWS",
+        "Docker"
+    ],
+    "skills": [
+        {
+            "title": "Languages",
+            "tools": [
+                "Python",
+                "TypeScript",
+                "JavaScript",
+                "SQL",
+                "C++",
+                "Swift"
+            ]
+        },
+        {
+            "title": "Backend",
+            "tools": [
+                "FastAPI",
+                "Node.js",
+                "Express.js",
+                "Django",
+                "REST APIs",
+                "Distributed workers",
+                "Background jobs",
+                "API integrations",
+                "Authentication",
+                "RBAC",
+                "Data pipelines"
+            ]
+        },
+        {
+            "title": "Frontend",
+            "tools": [
+                "React",
+                "Next.js",
+                "React Native",
+                "SwiftUI",
+                "Tailwind CSS",
+                "Vite",
+                "Radix",
+                "Responsive development",
+                "Reusable component systems"
+            ]
+        },
+        {
+            "title": "Cloud & DevOps",
+            "tools": [
+                "AWS (ECS Fargate, Lambda, S3, EC2, ECR, IAM, CloudWatch)",
+                "Docker",
+                "Terraform",
+                "GitHub Actions",
+                "CI/CD"
+            ]
+        },
+        {
+            "title": "Databases & data",
+            "tools": [
+                "PostgreSQL",
+                "MySQL",
+                "MongoDB",
+                "Redis",
+                "Firebase",
+                "Supabase",
+                "SQLAlchemy",
+                "Alembic",
+                "Pandas",
+                "Data modeling"
+            ]
+        },
+        {
+            "title": "Engineering practices",
+            "tools": [
+                "Automated testing",
+                "Jest",
+                "React Testing Library",
+                "Playwright",
+                "Monitoring",
+                "Production debugging",
+                "Performance optimization",
+                "System design",
+                "Data-integrity validation"
+            ]
+        },
+        {
+            "title": "Product & design",
+            "tools": [
+                "Figma",
+                "Interaction design",
+                "Product discovery",
+                "Prototyping",
+                "Requirements definition",
+                "Accessibility"
+            ]
+        }
+    ]
+}
