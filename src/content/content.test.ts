@@ -1,3 +1,6 @@
+import { existsSync } from "fs";
+
+import { Block, Figure } from "pages/work/Blocks";
 import { configs } from "shared/content/Content";
 
 const allText = JSON.stringify(configs);
@@ -57,9 +60,33 @@ test("every featured project has the fields its preview card and case study page
     configs.featuredProjects.slice(1).forEach((p) => {
         expect(p.image).toMatch(/\.webp$/);
         expect(p.statusShort).toMatch(/\w/);
+        if (p.id === "majili") return; // long case study in its own file, checked below
         expect(p.problem).toMatch(/\w/);
         expect(p.contribution).toMatch(/\w/);
         expect(p.sections?.length).toBeGreaterThan(1); // case pages split the build story into sections
     });
     expect(configs.featuredProjects[0].caseStudy?.outcomes).toHaveLength(3);
+});
+
+test("Majili is described as it ships: pre-release, no Apple Health, AI help stated", () => {
+    const majili = configs.featuredProjects.find((p) => p.id === "majili")!;
+    const study = configs.majiliCaseStudy;
+    expect(majili.status).toBe("Pre-release");
+    expect(JSON.stringify(majili)).not.toMatch(/Health/);
+    expect(study.intro).toMatch(/AI coding agents/);
+    expect(JSON.stringify(study)).toMatch(/postponed Apple Health/);
+    expect(study.sections).toHaveLength(9);
+    study.sections.forEach((s) => s.blocks.forEach((b) => expect(Object.keys(b)).toHaveLength(1)));
+});
+
+test("every Majili figure exists and has alt text and a caption", () => {
+    const { overview, sections } = configs.majiliCaseStudy;
+    const blocks: Block[] = sections.flatMap((s) => s.blocks as Block[]);
+    const figures = [overview, ...blocks.flatMap((b) => b.figure ?? [])];
+    expect(figures).toHaveLength(8);
+    figures.forEach((f: Figure) => {
+        [f.image, ...(f.jpg ? [f.jpg] : [])].forEach((path) => expect(existsSync(`public${path}`)).toBe(true));
+        expect(f.alt).toMatch(/\w/);
+        expect(f.caption).toMatch(/\w/);
+    });
 });

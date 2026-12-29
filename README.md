@@ -22,7 +22,7 @@ I'm Anup Raj Gudisse, a full-stack and backend software engineer based in Chicag
 | Project | What it is | Links |
 |---|---|---|
 | **Trossen Cloud** | Production MLOps platform for robotics (professional work, Trossen Robotics) | [Case study](https://anup-raj.vercel.app/work/trossen-cloud) |
-| **Majili** | Native iOS city exploration and journaling app | [Case study](https://anup-raj.vercel.app/work/majili) · [Site](https://majili-app.vercel.app) |
+| **Majili** | iPhone app: a personal atlas that grows as you explore | [Case study](https://anup-raj.vercel.app/work/majili) · [Site](https://majili-app.vercel.app) |
 | **JobLens** | AI-powered job research and contact discovery | [Case study](https://anup-raj.vercel.app/work/joblens) · [Live demo](https://usejoblens.vercel.app/) (demo mode) · [Code](https://github.com/AnuprajGudisse/joblens) |
 | **Moment** | Photography-first social platform | [Case study](https://anup-raj.vercel.app/work/moment) · [Site](https://moment-story.vercel.app) |
 | **Next Move** | Talent network product concept | [Case study](https://anup-raj.vercel.app/work/next-move) · [Prototype](https://next-move-anup.vercel.app) |

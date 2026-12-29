@@ -16,3 +16,4 @@
 - Chakra 1.x `Image`: use `htmlWidth`/`htmlHeight` (plain `width`/`height` are style props, no HTML attrs).
 - Majili screens: only from the spare iPhone 18 Pro sim (1F43C733…, seeded by majili `tools/demo_seed.py`); never the main iPhone 16 Pro sim (owner's real places).
 - Chakra `sx` with a raw `@media (min-width: 62em)` key overrides that breakpoint's style-prop output (e.g. `flexDirection={{ lg }}`); put lg props inside the same sx block (see `FlowDiagram`). Case-page build details live in `sections` (title/body/optional figure) per featured project.
+- Majili has its own long case study: copy in `src/content/featured-projects/majili-case-study.json` (intro, facts, sections made of one-key blocks), drawn by `src/pages/work/Blocks.tsx`; figures in `public/assets/featured-projects/majili/`. Source text and figures: majili `docs/case-study.md`; keep both in step. "Pending" block waits for the test-week results.

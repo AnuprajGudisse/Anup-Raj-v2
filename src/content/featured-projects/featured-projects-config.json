@@ -96,50 +96,30 @@
     {
         "id": "majili",
         "title": "Majili",
-        "subtitle": "Native iOS city exploration and journaling app",
+        "subtitle": "A personal atlas that grows as you explore",
         "kind": "Independent product",
-        "status": "In active development · not yet on the App Store",
+        "status": "Pre-release",
         "year": "2026 – Present",
         "summary": "An iPhone app that turns everyday walks, runs, and rides into a personal map of the neighborhoods you've explored. Majili is Telugu for a stage of a journey.",
-        "problem": "Fitness apps record distance and pace, but not which parts of a city you've actually seen, or the places you found along the way.",
-        "contribution": "I design and build it end to end.",
-        "note": "Screens show demo data. Auto Explore (detecting unplanned walks) is in development and not yet released.",
         "tags": [
             "Swift",
             "SwiftUI",
+            "MapKit",
             "Core Location",
-            "HealthKit",
-            "GRDB (SQLite)"
+            "SQLite",
+            "H3",
+            "Python"
         ],
         "image": "/assets/featured-projects/majili.webp",
         "jpg": "/assets/featured-projects/majili.jpg",
-        "alt": "Three real Majili screens with demo data. Explore: a map of Chicago with the ground covered on walks shaded in green and the share of the city explored. Places: a journal of logged cafés, parks, and bookshops with visit counts and favorites. History: walks, a run, and a ride, each with the new ground it added, mixed with places visited.",
-        "credit": "Real app screens with demo data: Explore from the iOS Simulator, Places and History from majili-app.vercel.app",
         "links": [
             {
                 "label": "Explore Majili",
-                "href": "https://majili-app.vercel.app"
+                "href": "https://majili-app.vercel.app",
+                "github": false
             }
         ],
-        "statusShort": "In development",
-        "sections": [
-            {
-                "title": "Coverage map",
-                "body": "Ground covered is shown as hexagonal coverage on a map, with progress tracked per neighborhood."
-            },
-            {
-                "title": "Journey recording",
-                "body": "Journeys record in the background and separate transit from ground covered on foot."
-            },
-            {
-                "title": "Place journal",
-                "body": "A journal of places with ratings, notes, and favorites."
-            },
-            {
-                "title": "Imports and storage",
-                "body": "Past activity imports from Apple Health, GPX, and FIT files. Everything stays on the device; no account required."
-            }
-        ]
+        "statusShort": "Pre-release"
     },
     {
         "id": "joblens",

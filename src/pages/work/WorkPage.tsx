@@ -18,6 +18,7 @@ import {
 
 import { configs } from "shared/content/Content";
 import { ArrowLink, FlowDiagram, Shot, TechList } from "shared/project/ProjectBits";
+import { Blocks, TEXT_WIDTH, WideFigure } from "pages/work/Blocks";
 import { external } from "utils/Functions";
 import { GitHubIcon } from "utils/Icons";
 import { usePageMeta, workPath } from "utils/route";
@@ -183,6 +184,58 @@ const TrossenCaseStudy: FC<{ project: Project }> = ({ project }) => {
     );
 };
 
+const MajiliCaseStudy: FC<{ project: Project }> = ({ project }) => {
+    const study = configs.majiliCaseStudy;
+
+    return (
+        <Box as="article">
+            <PageIntro project={project} meta={`${project.kind} · ${project.year}`} />
+            <Text mt="6" mb="6" fontSize="lg" lineHeight="1.7" maxW={TEXT_WIDTH}>
+                {study.intro}
+            </Text>
+            <Links links={project.links} />
+
+            <SimpleGrid as="dl" columns={{ base: 1, md: 3 }} spacing={{ base: 5, md: 8 }} mt={{ base: 10, md: 12 }}>
+                {study.facts.map((fact) => (
+                    <Box key={fact.term} borderTop="1px solid" borderColor="borderSubtle" pt="4">
+                        <Text as="dt" fontWeight="600">
+                            {fact.term}
+                        </Text>
+                        <Text as="dd" mt="1" fontSize="sm" lineHeight="1.6" color="fgMuted">
+                            {fact.text}
+                        </Text>
+                    </Box>
+                ))}
+            </SimpleGrid>
+
+            <Box mt={{ base: 8, md: 10 }}>
+                <WideFigure figure={study.overview} eager />
+            </Box>
+
+            <Stack spacing={{ base: 12, md: 16 }} mt={{ base: 10, md: 14 }}>
+                <Section title={study.problem.title}>
+                    <Text
+                        fontSize="lg"
+                        lineHeight="1.7"
+                        maxW={TEXT_WIDTH}
+                        borderLeft="2px solid"
+                        borderColor="primary.500"
+                        pl="5"
+                    >
+                        {study.problem.text}
+                    </Text>
+                </Section>
+                {study.sections.map((section) => (
+                    <Section key={section.title} title={section.title}>
+                        <Blocks blocks={section.blocks} />
+                    </Section>
+                ))}
+            </Stack>
+            <NextProject id={project.id} />
+        </Box>
+    );
+};
+
 const ProjectCaseStudy: FC<{ project: Project }> = ({ project }) => (
     <Box as="article">
         <PageIntro project={project} meta={`${project.kind} · ${project.year}`} />
@@ -237,7 +290,13 @@ export const WorkPage: FC<{ project: Project }> = ({ project }) => {
 
     return (
         <Box pt={{ base: 6, md: 10 }}>
-            {project.caseStudy ? <TrossenCaseStudy project={project} /> : <ProjectCaseStudy project={project} />}
+            {project.caseStudy ? (
+                <TrossenCaseStudy project={project} />
+            ) : project.id === "majili" ? (
+                <MajiliCaseStudy project={project} />
+            ) : (
+                <ProjectCaseStudy project={project} />
+            )}
         </Box>
     );
 };

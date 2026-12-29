@@ -1,0 +1,447 @@
+{
+    "intro": "Majili is an iPhone app that shades the parts of Chicago you have explored and keeps the places you stopped along the way. I started it in December 2026 as an independent project and own it end to end: product, design direction, architecture, testing and release. AI coding agents wrote much of the code under my direction.",
+    "facts": [
+        {
+            "term": "Status",
+            "text": "Pre-release. The version 1 build is on my iPhone for testing. It is not on TestFlight or the App Store and has no outside users."
+        },
+        {
+            "term": "Role",
+            "text": "Product, design direction, architecture, testing and release. Built with AI coding agents under my direction."
+        },
+        {
+            "term": "Stack",
+            "text": "Swift 6, SwiftUI, MapKit, Core Location, Core Motion, SQLite (GRDB) and H3 on iOS 18 and later. Python and Shapely for the map data."
+        }
+    ],
+    "overview": {
+        "image": "/assets/featured-projects/majili/overview.webp",
+        "jpg": "/assets/featured-projects/majili/overview.jpg",
+        "width": 1472,
+        "height": 1040,
+        "alt": "Explore, journey detail and Places screens",
+        "caption": "Explore shows how much of a neighborhood you have covered. A journey shows the ground it added. Places keeps what you want to remember. iPhone simulator, demo data."
+    },
+    "problem": {
+        "title": "The interesting problem",
+        "text": "GPS is noisy, iOS can close an app in the middle of a walk, and a map that claims too much is worse than one that claims too little. Most of my decisions come from those three facts."
+    },
+    "sections": [
+        {
+            "title": "Why I built it",
+            "blocks": [
+                {
+                    "p": "I live in Chicago, and I like ending up in a neighborhood I don't know. What I want to remember from those days is rarely the distance. It is where I ended up, where I stopped and what it was like. My phone kept a step count and none of that."
+                },
+                {
+                    "p": "I wanted something closer to a personal atlas, one that could answer two questions: which parts of this city do I know, and what happened there?"
+                },
+                {
+                    "p": "The working title was Jada (జాడ), Telugu for a trace. The final name is Majili (మజిలీ), a stage or stop in a journey. The change suited the product, which had become as much about the stops as the path."
+                },
+                {
+                    "p": "One principle has guided the scope since the first specification:"
+                },
+                {
+                    "quote": "Coverage motivates discovery. Experiences create emotional value. Memories bring people back."
+                },
+                {
+                    "p": "It is also why the app is not a fitness tracker. Distance is there, but it is never the point."
+                }
+            ]
+        },
+        {
+            "title": "The product",
+            "blocks": [
+                {
+                    "items": [
+                        {
+                            "term": "Explore.",
+                            "text": "Press Start and walk, run or ride. The ground around your route fills in, and each of Chicago's 77 community areas shows the share you have covered. Walking the same streets again adds nothing."
+                        },
+                        {
+                            "term": "Remember.",
+                            "text": "Log a café, park or bookshop with an optional rating and private note. A visit logged during a walk appears inside that walk, so History reads like a diary."
+                        },
+                        {
+                            "term": "Auto Explore.",
+                            "text": "An optional mode notices when you set off and records without a tap. It is part of version 1 and off until you turn it on."
+                        }
+                    ]
+                },
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/record-remember.webp",
+                        "jpg": "/assets/featured-projects/majili/record-remember.jpg",
+                        "width": 1472,
+                        "height": 1040,
+                        "alt": "Recording, logging a visit and History",
+                        "caption": "Recording a walk, logging a visit, and the two together in History. Ratings and notes are optional because logging has to be quick enough to do at the table. Simulator, demo data."
+                    }
+                },
+                {
+                    "items": [
+                        {
+                            "term": "Share.",
+                            "text": "Cards turn a walk or a place into a small postcard. By default the route near both ends is removed before the card is drawn, because most walks start or finish at home. This makes a home harder to spot, not impossible."
+                        }
+                    ]
+                },
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/share-cards.webp",
+                        "jpg": "/assets/featured-projects/majili/share-cards.jpg",
+                        "width": 1472,
+                        "height": 624,
+                        "alt": "Three share cards",
+                        "caption": "A route, a day's stops and a favorite place. Cards never show coordinates, addresses or clock times. Rendered by the app from invented data."
+                    }
+                }
+            ]
+        },
+        {
+            "title": "How it works",
+            "blocks": [
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/architecture.svg",
+                        "width": 1200,
+                        "height": 690,
+                        "alt": "Architecture diagram",
+                        "caption": "Everything runs on the phone. The journal is the source of truth. The shaded map is a result that can be thrown away and calculated again."
+                    }
+                },
+                {
+                    "grid": [
+                        {
+                            "term": "One recorder",
+                            "text": "The Start button, Siri and Auto Explore all use the same recording code, so there is one set of rules to test. Points are saved in small batches, every 5 seconds or 20 points, and each batch is either stored completely or not at all."
+                        },
+                        {
+                            "term": "Raw points first, judgment later",
+                            "text": "The recorder keeps what the phone reported, including its accuracy. A separate step decides what counts. It ignores points with an accuracy worse than 50 meters, and breaks the path at pauses, at gaps of more than 60 seconds and at speeds that don't fit the activity. Keeping the raw data let me test a new rule on old walks instead of waiting for new ones."
+                        },
+                        {
+                            "term": "From points to neighborhoods",
+                            "text": "The city is divided into about 279,000 hexagonal cells using H3, an open-source grid system. A Python build step cuts them against the official city and community area boundaries. About 94% fall entirely inside one area, which makes the lookup fast. In the rest, a point earns credit only if it is farther from the boundary than its own GPS error. If the app can't tell which side you were on, it doesn't guess."
+                        },
+                        {
+                            "term": "Built to be interrupted",
+                            "text": "Results live in a separate database from the journal. The calculation moves through small steps that are safe to repeat, so closing the app halfway leaves unfinished work, not wrong totals."
+                        },
+                        {
+                            "term": "Background recording",
+                            "text": "iOS decides when an app may run. A journey holds the system's background location session, which keeps recording with the screen locked. Between journeys, Auto Explore keeps GPS off and relies on low-power wake-ups: a significant change of location, or leaving a circle of about 150 meters around your last stop. It then checks motion data and requires real movement before keeping a journey."
+                        },
+                        {
+                            "term": "Privacy by structure",
+                            "text": "There is no account and no Majili server. Journeys and notes stay on the phone and in the owner's iPhone backup. Apple Maps receives place searches and the map area being viewed, and the app says so."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Decisions that shaped it",
+            "blocks": [
+                {
+                    "h3": "Areas before streets"
+                },
+                {
+                    "p": "\"Complete every street\" is the obvious goal for an app like this, and I did explore it. The prototype matched walks to about 7,400 km of walkable Chicago streets and paths. In simulated walks through the Loop, 95% of the street length it credited was correct, and it found 92% of what had been walked."
+                },
+                {
+                    "p": "I still parked it, for three reasons:"
+                },
+                {
+                    "list": [
+                        {
+                            "term": "It makes a stronger promise.",
+                            "text": "\"You walked this street\" is a precise claim. GPS drifts by several meters, more between tall buildings, and simulations don't include every real problem."
+                        },
+                        {
+                            "term": "It adds cost.",
+                            "text": "It meant about 35 MB more map data, another data license and a second matching system to maintain."
+                        },
+                        {
+                            "term": "It answers a later question.",
+                            "text": "I first need to know whether people return to their map at all. Areas can test that."
+                        }
+                    ]
+                },
+                {
+                    "p": "So the app says \"roughly where you've been, not every street.\" The prototype is kept in the repository, outside the app."
+                },
+                {
+                    "h3": "Smaller cells, bigger download"
+                },
+                {
+                    "p": "Cell size decides how honest the map is. I compared two sizes on two of my own walks:"
+                },
+                {
+                    "table": {
+                        "head": [
+                            "",
+                            "Larger cells",
+                            "Smaller cells"
+                        ],
+                        "rows": [
+                            [
+                                "Width shaded around the route",
+                                "127 to 132 m",
+                                "44 to 47 m"
+                            ],
+                            [
+                                "Map data in the app",
+                                "9 MB",
+                                "25 MB"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "p": "Chicago's residential streets are roughly 100 meters apart, so the larger cells would shade the next street over. I chose the smaller ones and accepted the extra 16 MB."
+                },
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/cells.svg",
+                        "width": 1200,
+                        "height": 433,
+                        "alt": "The same walk with larger and smaller cells",
+                        "caption": "The same invented walk at both sizes. The larger cells shade nearly twice as much ground. Calculated with the grid the app uses."
+                    }
+                },
+                {
+                    "h3": "Never invent a path"
+                },
+                {
+                    "p": "When data is missing, the easy choice is to draw a straight line. Majili leaves a gap. This applies to lost signal, pauses and interrupted recordings. Transit is counted apart, so a train ride can't raise the share you explored on foot or by bike."
+                },
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/gps-cases.svg",
+                        "width": 1200,
+                        "height": 640,
+                        "alt": "Four recording cases",
+                        "caption": "Four cases and the rule for each. Drawn with invented positions, so no real location appears here."
+                    }
+                },
+                {
+                    "h3": "Consent before convenience"
+                },
+                {
+                    "p": "Auto Explore was outside the original scope because it needs background location. I later decided it belonged in version 1, on conditions: off by default, explained before any system prompt, easy to pause, and never required. Decline it and manual recording works the same."
+                },
+                {
+                    "h3": "Leaving finished work out"
+                },
+                {
+                    "p": "I postponed Apple Health import even though the code exists. I don't log workouts, so I had no real route to test it with, and simulated health data wasn't enough for me to ship it. The release build contains no HealthKit code."
+                }
+            ]
+        },
+        {
+            "title": "How the design changed",
+            "blocks": [
+                {
+                    "p": "The map went through the most revision. The original drawing looked friendly, but it added a halo and filled small gaps. On my own data it showed about 80% more ground than I had earned."
+                },
+                {
+                    "p": "The next version corrected that by pulling the outline inward. I rejected it because the shapes became thin and sharp, and it hid ground that had been earned. The shipped version starts from the exact outline of the cells and rounds only the corners that point outward. On my 754 explored cells it kept 99% of the area and added none."
+                },
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/coverage-drawing.webp",
+                        "jpg": "/assets/featured-projects/majili/coverage-drawing.jpg",
+                        "width": 1472,
+                        "height": 556,
+                        "alt": "Original, rejected and shipped coverage drawing",
+                        "caption": "The same demo walks drawn three ways. The original fills blocks nobody walked through. The shipped version keeps them open. Simulator."
+                    }
+                },
+                {
+                    "p": "The other screens moved from lists of records toward a journal. Places gained sorting and familiar favorites. Journeys went from being named after the day, as in \"Monday afternoon walk\", to being named after the place, as in \"Evening in Lincoln Park\", when most of the walk was there."
+                },
+                {
+                    "figure": {
+                        "image": "/assets/featured-projects/majili/design-evolution.webp",
+                        "jpg": "/assets/featured-projects/majili/design-evolution.jpg",
+                        "width": 1472,
+                        "height": 815,
+                        "alt": "Earlier and current Places and Journey screens",
+                        "caption": "Builds from 22 and 27 December, with the same demo walk. The journey map also shows the drawing change. Simulator."
+                    }
+                }
+            ]
+        },
+        {
+            "title": "What real walks taught me",
+            "blocks": [
+                {
+                    "p": "I carried development builds from the first day of the project and reviewed the recordings, looking at counts and times instead of coordinates."
+                },
+                {
+                    "table": {
+                        "head": [
+                            "What the phone showed",
+                            "What changed"
+                        ],
+                        "rows": [
+                            [
+                                "Auto Explore began recording within four minutes of my pressing Stop, five times",
+                                "It now waits until you have stood still, for 30 minutes at most"
+                            ],
+                            [
+                                "A ride in slow traffic was recorded as part of a walk",
+                                "A new vehicle rule, checked against 57 recorded journeys. It flagged the 6 with stretches at vehicle speed and no others"
+                            ],
+                            [
+                                "One journey began with a position 217 seconds old and 931 meters away",
+                                "Positions from before the start are dropped"
+                            ],
+                            [
+                                "The map froze briefly at the end of each gesture",
+                                "Redrawing was separated from the information panel"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "p": "On the last one, a profiler on my iPhone found 18 freezes of 77 milliseconds or more during 18 gestures. After the change there were none in the 6 gestures the recording captured. Some frames were still late, so there is more to do."
+                },
+                {
+                    "p": "The most useful lesson was about my own fixes. The first version of the \"wait after Stop\" rule could miss the walk home after a long stay. A later review caught it before the test week, and the phone now has the corrected build."
+                }
+            ]
+        },
+        {
+            "title": "My role and how I worked with AI",
+            "blocks": [
+                {
+                    "p": "AI coding agents contributed extensively to this project. They wrote much of the implementation, the tests and the technical notes. I did not type every line, and I don't want to suggest that I did."
+                },
+                {
+                    "p": "My work was deciding what should exist and whether it was good enough:"
+                },
+                {
+                    "list": [
+                        {
+                            "term": "Product:",
+                            "text": "the idea, the specification, the priorities and what to leave out."
+                        },
+                        {
+                            "term": "Architecture:",
+                            "text": "choosing between options such as cell size, separate databases and on-device storage, with the tradeoffs written down."
+                        },
+                        {
+                            "term": "Design:",
+                            "text": "setting the direction, comparing variants and rejecting ones that looked good but misled."
+                        },
+                        {
+                            "term": "Verification:",
+                            "text": "acceptance criteria, reviewing changes and debugging, plus every real walk."
+                        },
+                        {
+                            "term": "Release:",
+                            "text": "I review and commit all changes, and I approve every deployment and every install on my phone."
+                        }
+                    ]
+                },
+                {
+                    "p": "Three habits made this work. Decisions and their reasons live in the repository, so a new session doesn't reopen settled questions. A claim needs evidence, and a simulator result never counts as a device result. When something fails, I ask for a test that fails first, then the fix."
+                },
+                {
+                    "p": "That last habit was useful as recently as this week. A review found that \"Delete all my data\" could remove a journey while Auto Explore was recording it. A test reproduced the problem, and the app now refuses until the journey is stopped."
+                }
+            ]
+        },
+        {
+            "title": "What is proven, and what isn't",
+            "blocks": [
+                {
+                    "table": {
+                        "head": [
+                            "Evidence",
+                            "What it shows"
+                        ],
+                        "rows": [
+                            [
+                                "Automated tests, simulator",
+                                "280 unit tests pass on iOS 18.2. They cover filtering, area boundaries, recovery at each step where the app could be closed, privacy rules and Auto Explore's decisions."
+                            ],
+                            [
+                                "Simulator walkthroughs",
+                                "Permission prompts, large text sizes and a full automatic walk with the app in the background. Motion data is simulated."
+                            ],
+                            [
+                                "My iPhone 15 Pro Max, earlier builds",
+                                "Locked walks of 32, 35 and 50 minutes had no lost data. Saved points survived a force-quit and a restart during a walk. Recording worked in airplane mode."
+                            ],
+                            [
+                                "Auto Explore, 21 to 27 December, earlier builds",
+                                "29 detections: 18 saved as journeys, 5 dropped by the app for lack of evidence, 5 dropped by me and 1 too short to keep. Confirming a journey took 61 seconds on average."
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "h3": "Still open"
+                },
+                {
+                    "list": [
+                        {
+                            "term": "Missed walks.",
+                            "text": "The data shows what was recorded, not what Auto Explore never noticed. Short walks and the first minutes of a walk are the likely misses."
+                        },
+                        {
+                            "term": "Battery.",
+                            "text": "Early readings came from walks when I was also using the phone, so they don't measure Majili's own cost. Controlled runs are planned."
+                        },
+                        {
+                            "term": "Vehicles.",
+                            "text": "Part of a ride in very slow traffic can still be counted."
+                        },
+                        {
+                            "term": "Cell size.",
+                            "text": "The choice rests on two short walks and needs checking on more routes."
+                        },
+                        {
+                            "term": "Other phones and people.",
+                            "text": "Every real walk so far was mine, on one iPhone."
+                        }
+                    ]
+                },
+                {
+                    "pending": {
+                        "title": "Pending: test week on the current build.",
+                        "text": "Walks caught and missed: to be added. False journeys: to be added. Battery per hour of recording and per day of Auto Explore: to be added."
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Lessons and next steps",
+            "blocks": [
+                {
+                    "items": [
+                        {
+                            "term": "Decide what the product may claim before deciding how it looks.",
+                            "text": "\"Never show ground that wasn't earned\" settled arguments about cells, gaps and map drawing."
+                        },
+                        {
+                            "term": "Measure under controlled conditions from the start.",
+                            "text": "I had battery readings early on, then had to set them aside because they couldn't answer the question."
+                        },
+                        {
+                            "term": "AI makes building cheaper, so choosing matters more.",
+                            "text": "Two features I could have shipped are out of version 1 because the evidence or the timing wasn't there."
+                        }
+                    ]
+                },
+                {
+                    "p": "Next is the test week, then a second iPhone, then a small TestFlight group. What I most want to learn from them is simple: after recording a walk and saving a place, do people come back to their map without being reminded?"
+                }
+            ]
+        }
+    ]
+}
